@@ -30,7 +30,9 @@
     * uncomment `KUBE_API_PORT`
     * uncomment `KUBELET_PORT`
     * comment or modify `KUBE_ADMISSION_CONTROL` as needed
-  * `systemctl enable etcd kube-apiserver kube-controller-manager kube-scheduler`
+  * start services
+    * `systemctl enable etcd kube-apiserver kube-controller-manager kube-scheduler`
+    * `system ctl start ...`
 * configure minions
   * `cd /etc/kubernetes && vim config`
     * `KUBE_MASTER="--master=http://<dnsmastername>:8080"`
@@ -41,3 +43,6 @@
     * `KUBELET_HOSTNAME="--hostname-override=<dnsminionname>"
     * `KUBELET_API_SERVER="--api-servers=http://<dnsmastername>:8080"
     * comment or modify `KUBELET_POD_INFRA_CONTAINER` unless using rhel containers
+  * start services
+    * `systemctl enable kubeproxy kubelet docker`
+    * `systemctl start ....`
