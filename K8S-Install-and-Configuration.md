@@ -20,5 +20,16 @@
     * `yum install --enablerepo=virt7-docker-common-release etcd kubernetes docker`
 * configure master controller
   * `cd /etc/kubernetes && vim config`
-    * `KUBE_MASTER="--master=http://<masterdns>:8080"`
-    * `KUBE_ETCD_SERVERS="--etcd-servers=http://<masterdns>:2379"`
+    * `KUBE_MASTER="--master=http://<masterdns>:8080" # allow for dns resolution instead of IP`
+    * `KUBE_ETCD_SERVERS="--etcd-servers=http://<masterdns>:2379" # allow for dns resolution instead of IP`
+  * `cd /etc/etcd && vim etcd.conf`
+    * `ETCD_LISTEN_CLIENT_URLS="http://0.0.0.0:2379" # allow for listen on all interfaces`
+    * `ETCD_ADVERTISE_CLIENT_URLS="http://0.0.0.0:2379" # allow for listen on all interfaces`
+  * `cd /etc/kubernetes && vim apiserver`
+    * `KUBE_API_ADDRESS="--address=0.0.0.0" # all interfaces`
+    * uncomment `KUBE_API_PORT`
+    * uncomment `KUBELET_PORT`
+    * comment or modify `KUBE_ADMISSION_CONTROL` as needed
+  * `systemctl enable etcd kube-apiserver kube-controller-manager kube-scheduler`
+* configure minions
+  * 
